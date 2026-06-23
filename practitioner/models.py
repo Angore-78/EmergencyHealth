@@ -27,7 +27,7 @@ class UserManager(BaseUserManager):
 	return self._create_base_user(email,password,**extra)
 
 
-class User(AbstractBaseUser,PermissionsMixin)
+class User(AbstractBaseUser,PermissionsMixin):
 	class Role(models.TextChoices):
 		PRACTITIONER ="practitioner","Practitioner"
 		PATIENT="patient","Patient"
@@ -62,7 +62,7 @@ class User(AbstractBaseUser,PermissionsMixin)
 	def is_practitioner(self):
 		return self.role==self.Role.PRACTITIONER
 
-class PractitionerManager(UserManager)
+class PractitionerManager(UserManager):
 	def create_practitioner(self,email,password,**extra):
 		extra.setdefault("is_staff",True)
 		extra.setdefault("is_superuser",False)

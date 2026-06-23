@@ -21,7 +21,7 @@ class Patient(User):
 	phone2=models.CharField(max_length=15,helptext="Phone numbers have 12 characters at most!",blank=True)
 	nationalId=models.CharField(max_length=12,blank=True,null=True,unique=True)
 
-	    registered_by = models.ForeignKey(
+	registered_by = models.ForeignKey(
         "practitioners.Practitioner",
         on_delete=models.SET_NULL,
         null=True,
