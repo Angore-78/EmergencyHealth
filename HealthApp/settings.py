@@ -27,11 +27,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
+AUTH_USER_MODELS='practitioner.User'
 
 # Application definition
 
 INSTALLED_APPS = [
+    'practitioner',
     'Patients.apps.PatientsConfig',
     'rest_framework',
     'django.contrib.admin',

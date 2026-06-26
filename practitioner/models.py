@@ -1,6 +1,6 @@
 from django.db import models
 
-from django.contrib.auth.models import AbstractBaseUser,BaseUserManager,BaseUser
+from django.contrib.auth.models import AbstractBaseUser,BaseUserManager,PermissionsMixin
 
 class UserManager(BaseUserManager):
 	def _create_base_user(self,email,password,**extra):
@@ -24,17 +24,28 @@ class UserManager(BaseUserManager):
 			raise ValueError("Superuser must have is_staff==True")
 		if not extra["is_superuser"]:
 			raise ValueError("Superuser must be superuser!")
-	return self._create_base_user(email,password,**extra)
+		return self._create_base_user(email,password,**extra)
 
 
 class User(AbstractBaseUser,PermissionsMixin):
+
+	groups = models.ManyToManyField(
+        'auth.Group',
+        related_name='practitioner_users',
+        blank=True,)
+#Get permissions for the custom user app
+	user_permissions = models.ManyToManyField(
+        'auth.Permission',
+        related_name='practitioner_users',
+        blank=True,)
+
 	class Role(models.TextChoices):
 		PRACTITIONER ="practitioner","Practitioner"
 		PATIENT="patient","Patient"
 	email=models.EmailField(unique=True)
 	FName=models.CharField(max_length=20)
 	LName=models.CharField(max_length=20)
-	phone=models.CharField(max_length=12,helptext="Phone numbers must have up to 12 with country code")
+	phone=models.CharField(max_length=12,help_text="Phone numbers must have up to 12 with country code")
 	role=models.CharField(max_length=15,choices=Role.choices,default=Role.PATIENT)
 	latitude=models.DecimalField(max_digits=9,decimal_places=6,null=True,blank=True)
 	longitude=models.DecimalField(max_digits=9,decimal_places=6,null=True,blank=True)
@@ -43,7 +54,7 @@ class User(AbstractBaseUser,PermissionsMixin):
 	is_active=models.BooleanField(default=True)
 	is_staff=models.BooleanField(default=False)
 	
-	created_at=moels.DateTimeField(auto_now_add=True)
+	created_at=models.DateTimeField(auto_now_add=True)
 	updated_at=models.DateTimeField(auto_now=True)
 	
 	USERNAME_FIELD="email"
@@ -56,7 +67,7 @@ class User(AbstractBaseUser,PermissionsMixin):
 		return f"{self.FName} {self.LName}"
 
 	def __str__(self):
-		retutn f"{self.full_name} <{self.email}>"
+		return f"{self.full_name} <{self.email}>"
  
 	@property
 	def is_practitioner(self):
@@ -80,7 +91,7 @@ class PractitionerManager(UserManager):
 
 class Practitioner(User):
 	DESIGNATION_CHOICES=[
-		("doctor","Doctor"),("paramedic", "Paramedic"), ("nurse", "Nurse"), ("admin", "System Adminstrator"), ("dipatcher", "Emergency dispatcher")
+		("doctor","Doctor"),("paramedic", "Paramedic"), ("nurse", "Nurse"), ("admin", "System Adminstrator"), ("dipatcher", "Emergency dispatcher")]
 	designation=models.CharField(max_length=15,choices=DESIGNATION_CHOICES)
 	liscence=models.CharField(max_length=30,unique=True,null=True,blank=True)
 # Create Emergency app with hospital model-entity
