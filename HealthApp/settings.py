@@ -27,7 +27,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = True
 
 ALLOWED_HOSTS = []
-AUTH_USER_MODELS='practitioner.User'
+AUTH_USER_MODELS='Patient.User'
 
 # Application definition
 
@@ -102,7 +102,10 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
+AUTHENTICATION_BACKENDS=[
+	'django.contrib.auth.backends.ModelBackends', #Handles BaseUser backend authentication
+	'practitioner.auth.PractitionerAuthenticationbackend', #admin user is practitioner model
+]
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
