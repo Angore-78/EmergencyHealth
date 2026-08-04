@@ -1,7 +1,7 @@
 from django.contrib.auth.backends import BaseBackend
 from .models import Practitioner
 
-class PractitionerAuthenticationbackend(Practitioner):
+class PractitionerAuthenticationbackend(BaseBackend):
 	def authenticate(self,requests,username=None,password=None,**kwargs):
 		try:
 			admin=Practitioner.objects.get(username=username)
