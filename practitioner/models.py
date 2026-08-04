@@ -49,7 +49,7 @@ class User(AbstractBaseUser,PermissionsMixin):
 	role=models.CharField(max_length=15,choices=Role.choices,default=Role.PATIENT)
 	latitude=models.DecimalField(max_digits=9,decimal_places=6,null=True,blank=True)
 	longitude=models.DecimalField(max_digits=9,decimal_places=6,null=True,blank=True)
-#Considering introducing an address parameter for the user model
+#Considering introducing an address field for the user model
 	 
 	is_active=models.BooleanField(default=True)
 	is_staff=models.BooleanField(default=False)

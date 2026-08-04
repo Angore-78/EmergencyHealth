@@ -1,3 +1,6 @@
 from django.shortcuts import render
+from .models import Patient
+from django.http import HttpResponse
 
-# Create your views here.
+def Base(HttpRequest):
+    return render(HttpRequest,'Patients/base.html')
