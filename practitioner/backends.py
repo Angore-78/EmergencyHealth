@@ -1,4 +1,4 @@
-from django.contrib.auth.backends import BaseBackends
+from django.contrib.auth.backends import BaseBackend
 from .models import Practitioner
 
 class PractitionerAuthenticationbackend(Practitioner):
@@ -13,5 +13,5 @@ class PractitionerAuthenticationbackend(Practitioner):
 	def get_user(self,user_id):
 		try:
 			return Practitioner.objects.get(pk=user_id)
-		except Practitioner.DoeasNotExist:
+		except Practitioner.DoesNotExist:
 			return None

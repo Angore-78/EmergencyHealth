@@ -16,7 +16,7 @@ from dotenv import load_dotenv
 
 load_dotenv()  # Load environment variables from .env file
 
-SECRET_KEY =os.environ.get('SECRET_KEY')
+SECRET_KEY =os.environ.get('SECRET_KEY','default-key')
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -27,7 +27,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = True
 
 ALLOWED_HOSTS = []
-AUTH_USER_MODELS='Patient.User'
+AUTH_USER_MODEL='practitioner.practitioner'
 
 # Application definition
 
@@ -104,7 +104,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 AUTHENTICATION_BACKENDS=[
 	'django.contrib.auth.backends.ModelBackends', #Handles BaseUser backend authentication
-	'practitioner.auth.PractitionerAuthenticationbackend', #admin user is practitioner model
+	#'practitioner.auth.PractitionerAuthenticationbackend', #admin user is practitioner model
 ]
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/

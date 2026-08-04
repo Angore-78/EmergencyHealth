@@ -4,4 +4,4 @@ from django.views import View
 from .models import Practitioner
 
 def indexView(Httprequest):
-    return render(HttpResponserequest, 'index.html')
+    return render(HttpResponse, 'index.html')
