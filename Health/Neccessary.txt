@@ -1,1 +1,0 @@
-SECRET_KEY='django-insecure-agf9l&^u&ug+r)cq&egcd44a1a^=6889*vbt%r*4weu)d+vuu>
