@@ -32,6 +32,8 @@ AUTH_USER_MODEL='practitioner.practitioner'
 # Application definition
 
 INSTALLED_APPS = [
+    'crispy_forms',
+    'crispy_bootstrap5',
     'practitioner',
     'Patients.apps.PatientsConfig',
     'rest_framework',
@@ -104,7 +106,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 AUTHENTICATION_BACKENDS=[
 	'django.contrib.auth.backends.ModelBackends', #Handles BaseUser backend authentication
-	#'practitioner.auth.PractitionerAuthenticationbackend', #admin user is practitioner model
+	'practitioner.auth.PractitionerAuthenticationbackend', #admin user is practitioner model
 ]
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/

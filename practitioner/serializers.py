@@ -1,8 +1,8 @@
 from rest_framework import serializers
-from .models import practitioner
+from .models import Practitioner
 
-class PractitionerSeriolizer(serializers.ModelSerializer):
+class PractitionerSerializer(serializers.ModelSerializer):
     class Meta:
-        model = practitioner
+        model = Practitioner
         fields = '__all__'
         

@@ -26,5 +26,4 @@ class PractitionerAdmin(UserAdmin):
     ordering = ("email",)
 
 
-
 admin.site.register(Practitioner, PractitionerAdmin)
