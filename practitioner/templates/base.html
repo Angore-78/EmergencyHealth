@@ -5,14 +5,15 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{% blocktitle %}HealthApp Basepage{% endblocktitle %}</title>
-    </head>
-    <body>
-        {% block content %}
         <nav>
             <ul>
                 <li><a href="{% url 'index' %}">Home</a></li>
                 <li><a href="{% url 'practitioner-list' %}">Practitioners</a></li>
             </ul>
+    </head>
+    <body>
+        {% block content %}
+        
         {% endblock content %}
     </body>
 </html> 
